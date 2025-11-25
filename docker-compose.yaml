@@ -8,7 +8,7 @@ services:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
     networks:
-      - lambda-kafka
+      - lambda
 
   kafka:
     image: confluentinc/cp-kafka:7.5.0
@@ -23,8 +23,15 @@ services:
     depends_on:
       - zookeeper
     networks:
-      - lambda-kafka
+      - lambda
+  app:
+    build: .
+    container_name: consumer
+    environment:
+      - KAFKA_BROKERS=kafka:9092
+    networks:
+      - lambda
 
 networks:
-  lambda-kafka:
+  lambda:
     driver: bridge

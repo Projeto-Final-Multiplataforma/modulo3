@@ -10,7 +10,7 @@ spring:
           group: mensagens-group
       kafka:
         binder:
-          brokers: localhost:9092
+          brokers: ${KAFKA_BROKERS}
           auto-create-topics: true
           consumer-properties:
             auto.offset.reset: earliest

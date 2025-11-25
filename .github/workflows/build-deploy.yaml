@@ -1,26 +1,25 @@
-name: Modulo-3 Deploy
+name: Deploy - Lambda
 
 on:
   push:
     branches:
       - main
-      - develop
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar Versao
+      - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Dockerhub Integration
+      - name: Docker - Login
         uses: docker/login-action@v2
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build Imagem
+      - name: Docker - Build
         run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/modulo-3:latest .
 
-      - name: Deploy Duckerhub
+      - name: Docker - Deploy
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/modulo-3:latest
